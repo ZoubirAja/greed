@@ -1,0 +1,5 @@
+package com.helbram.greed
+
+import io.flutter.embedding.android.FlutterActivity
+
+class MainActivity : FlutterActivity()
