@@ -1,6 +1,6 @@
 # État du projet — greed (nom provisoire)
 
-_Dernière mise à jour : 2026-11-04_
+_Dernière mise à jour : 2026-11-18_
 
 ## Vision
 Jeu mobile Flutter mêlant missions en réel dans une ville (énigmes, défis sportifs)
@@ -56,5 +56,14 @@ Anti-triche avancé (mock location…), multijoueur, classement, monétisation, 
 - Partition Linux 80 Go, très juste (~10 Go libres). SSD Samsung_T5 en exFAT (pas de liens symboliques/droits Unix → archiver en .tar/.zip). OpenClassroom archivé dans /media/helbram/Samsung_T5/archives/.
 - `flutter build apk --debug` OK (2026-11-17). Téléphone pas encore détecté par adb (câble ?).
 
+## Supabase (mis à jour 2026-11-18)
+- Projet `greed`, région Europe. Auth email + mot de passe.
+- Clés : `app/env.json` (ignoré par git), modèle `app/env.example.json`. Lancement : `flutter run --dart-define-from-file=env.json`.
+- `supabase_flutter` 2.18.3 : paramètre `publishableKey` (`anonKey` déprécié).
+- Pas de serveur Node : logique protégée = RLS + fonctions SQL (RPC) + Edge Functions si clé secrète/service externe.
+- ⚠️ « Confirm email » : réglage non trouvé dans le dashboard, état inconnu → à déterminer au 1er test signUp (session null = confirmation exigée). À RÉACTIVER (+ deep link + SMTP) avant tests avec des amis.
+- Docker : Supabase local via CLI (`supabase start`) + migrations dans git, prévu à la création des premières tables. Attention disque (~9,5 Go libres).
+- Utilisateur à l'aise en SQL → pas de tuto, lire le guide RLS avant les tables.
+
 ## Prochaine étape
-Git init + premier commit + GitHub (privé). Puis : connexion Supabase + page d'accueil.
+Git/GitHub OK. Supabase initialisé dans main.dart (analyze OK). Suite : `auth_repository.dart` → écran de connexion minimal → redirection connecté/non connecté.

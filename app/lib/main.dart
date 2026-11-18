@@ -1,6 +1,26 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+// Valeurs injectées à la compilation par --dart-define-from-file=env.json.
+// `const` + String.fromEnvironment : lues au moment du build, pas à l'exécution.
+const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
+const supabaseKey = String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY');
+
+Future<void> main() async {
+  // Obligatoire avant un `await` dans main() : Supabase lit la session
+  // sauvegardée sur le téléphone, ce qui demande que le moteur Flutter soit prêt.
+  WidgetsFlutterBinding.ensureInitialized();
+  // Garde-fou : sans env.json, l'app plante tout de suite avec un message clair,
+  // au lieu d'une erreur réseau incompréhensible plus tard.
+  if (supabaseUrl.isEmpty || supabaseKey.isEmpty) {
+    throw StateError(
+      'Clés Supabase absentes : lance avec --dart-define-from-file=env.json',
+    );
+  }
+
+  // Clé publishable : prévue pour être embarquée dans l'app (la sécurité vient des règles RLS).
+  await Supabase.initialize(url: supabaseUrl, publishableKey: supabaseKey);
+
   runApp(const MyApp());
 }
 
