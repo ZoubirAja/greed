@@ -61,7 +61,7 @@ Anti-triche avancé (mock location…), multijoueur, classement, monétisation, 
 - Clés : `app/env.json` (ignoré par git), modèle `app/env.example.json`. Lancement : `flutter run --dart-define-from-file=env.json`.
 - `supabase_flutter` 2.18.3 : paramètre `publishableKey` (`anonKey` déprécié).
 - Pas de serveur Node : logique protégée = RLS + fonctions SQL (RPC) + Edge Functions si clé secrète/service externe.
-- ⚠️ « Confirm email » : réglage non trouvé dans le dashboard, état inconnu → à déterminer au 1er test signUp (session null = confirmation exigée). À RÉACTIVER (+ deep link + SMTP) avant tests avec des amis.
+- ⚠️ « Confirm email » ACTIVÉ (vérifié 2026-12-08 : mailer_autoconfirm=false via /auth/v1/settings). Réglage introuvable dans le dashboard. Deep link + SMTP à faire avant tests avec des amis.
 - Docker : Supabase local via CLI (`supabase start`) + migrations dans git, prévu à la création des premières tables. Attention disque (~9,5 Go libres).
 - Utilisateur à l'aise en SQL → pas de tuto, lire le guide RLS avant les tables.
 

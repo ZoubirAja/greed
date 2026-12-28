@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import 'core/widgets/encadre.dart';
+import 'core/theme/app_theme.dart';
+
 // Valeurs injectées à la compilation par --dart-define-from-file=env.json.
 // `const` + String.fromEnvironment : lues au moment du build, pas à l'exécution.
 const supabaseUrl = String.fromEnvironment('SUPABASE_URL');
@@ -32,24 +35,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
+      theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: ThemeMode.system, // suit le réglage du téléphone
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
     );
   }
@@ -105,31 +93,25 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: TweenAnimationBuilder<double>(
+          tween: Tween(begin: 0, end: 1), // échelle de 0 → 1
+          duration: const Duration(milliseconds: 250),
+          curve:
+              Curves.easeOutBack, // dépasse un peu 1 puis revient : effet "pop"
+          builder: (context, scale, child) => Transform.scale(
+            scale: scale, // alignement centré par défaut
+            child: child,
+          ),
+          child: Encadre(
+            title: 'Difficulté',
+            onClose: () => debugPrint('Fermer cliqué'), // pas encore de routeur
+            child: const Text(
+              '''Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed doeiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi utaliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nullapariatur. Excepteur sint occaecat cupidatat non proident,sunt in culpa qui officia deserunt mollit anim id est laborum.''',
+              textAlign: TextAlign.justify,
             ),
-          ],
+          ), // construit une seule fois
         ),
       ),
       floatingActionButton: FloatingActionButton(
